@@ -2,6 +2,12 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rallye, quatre spéciales</title>
+<meta name="theme-color" content="#101510">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
 <meta name="claude:search" content="Jeu de rallye en 3D, caméra derrière la voiture, avec quatre spéciales d’un point à l’autre : vignoble, forêt, désert et neige. Course contre la montre au clavier ou au tactile, avec annonces de copilote et mini-carte.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;1,800&display=swap" rel="stylesheet">
 <style>
@@ -924,4 +930,5 @@ $('goRandom').onclick=()=>{showGarage(MAPS[MAPS.length-2]);$('garage').scrollInt
 $('goInfinite').onclick=()=>{showGarage(MAPS[MAPS.length-1]);$('garage').scrollIntoView()};
 MAPS.push({...MAPS[2],jump:true,rid:'tremplins',n:'Le terrain vague',d:'Grand terrain de freestyle élargi : lignes de sauts, transferts, épaves et gravier',c:'#ff5d3a',grip:6,w:1900,bg:'#9a7550',r:Array(22).fill(0)});
 menu();requestAnimationFrame(loop);
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(e=>console.warn('PWA hors ligne indisponible',e)));
 </script></body></html>
